@@ -61,7 +61,7 @@ export default function Home() {
             Email
           </Link>
           <Link
-            href="#"
+            href="https://www.linkedin.com/in/pallavjaiswal/"
             className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
             <LinkedinIcon className="h-4 w-4" />
