@@ -1,8 +1,21 @@
+"use client";
+
+import * as React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { motion } from "framer-motion";
+import { useTheme } from "next-themes";
+import { ArrowUpRight, Mail, Moon, Sun } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 
 const PROJECTS = [
+  {
+    name: "Listing Studio AI",
+    description:
+      "Turns a raw product photo into a marketplace-ready listing image entirely in the browser — client-side background removal, true-white compositing to Amazon spec, tonal/detail adjustments, and smart-canvas framing. Optional AI touch-ups go further: mask-constrained inpainting for spot-fixes (a scratch, a wrinkle, a hanger left in frame) that edit only the marked region, with a hard pixel-identical guarantee everywhere else.",
+    tags: ["Next.js", "TypeScript", "Canvas API", "WASM", "Replicate"],
+    demo: "https://listing-studio-ai-teal.vercel.app/",
+    code: "https://github.com/PallavJaiswal/listing-studio-ai",
+  },
   {
     name: "ReportGen",
     description:
@@ -29,90 +42,167 @@ const PROJECTS = [
   },
 ];
 
+const STATS = [
+  { value: "5+", label: "Years in e-commerce ops" },
+  { value: "4", label: "Live tools shipped" },
+  { value: "Amazon · Walmart", label: "Multi-marketplace focus" },
+];
+
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+  // Deliberate one-time client-mount flag to avoid a hydration mismatch —
+  // `resolvedTheme` is unknown on the server, so the icon can't render
+  // correctly until after mount. There's no non-effect way to detect this.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  React.useEffect(() => setMounted(true), []);
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      aria-label="Toggle theme"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground"
+    >
+      {mounted && (resolvedTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />)}
+    </button>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="mx-auto flex min-h-screen max-w-4xl flex-col px-6 py-20">
-      <header className="mb-16">
-        <p className="text-xs font-medium uppercase tracking-widest text-brand">
-          Business Analyst · AI Automation
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Pallav Jaiswal
-        </h1>
-        <p className="mt-5 max-w-2xl text-balance text-muted-foreground">
-          I build AI-powered analytical tools for e-commerce sellers — turning raw
-          exports into executive-ready reports, sales intelligence, and catalog
-          quality audits, with real statistical rigor behind every insight, not
-          just a chatbot wrapper.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
-          <Link
-            href="https://github.com/PallavJaiswal"
-            className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <GithubIcon className="h-4 w-4" />
-            GitHub
-          </Link>
+    <div className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-brand/20 blur-[120px]"
+      />
+
+      <div className="mx-auto flex min-h-screen max-w-4xl flex-col px-6 py-16 sm:py-20">
+        <div className="mb-10 flex justify-end">
+          <ThemeToggle />
+        </div>
+
+        <motion.header
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mb-16"
+        >
+          <p className="text-xs font-medium uppercase tracking-widest text-brand">
+            Business Analyst → AI Automation Builder
+          </p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+            Pallav Jaiswal
+          </h1>
+          <p className="mt-5 max-w-2xl text-balance leading-relaxed text-muted-foreground">
+            5+ years as a Business Analyst in e-commerce operations — sales reporting,
+            catalog management, marketplace operations, and inventory/returns analysis
+            across Amazon, Walmart, and beyond. Now I build the AI-powered tools those
+            teams actually need: real statistical rigor and real pixel-level control
+            behind every result, not just a chatbot wrapper.
+          </p>
+
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:max-w-lg sm:grid-cols-3">
+            {STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-border bg-card px-4 py-3"
+              >
+                <p className="text-lg font-semibold tracking-tight">{stat.value}</p>
+                <p className="mt-0.5 text-xs leading-tight text-muted-foreground">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4 text-sm">
+            <Link
+              href="https://github.com/PallavJaiswal"
+              className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <GithubIcon className="h-4 w-4" />
+              GitHub
+            </Link>
+            <Link
+              href="mailto:pallavjaiswal007@gmail.com"
+              className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Mail className="h-4 w-4" />
+              Email
+            </Link>
+            <Link
+              href="https://www.linkedin.com/in/pallavjaiswal/"
+              className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <LinkedinIcon className="h-4 w-4" />
+              LinkedIn
+            </Link>
+          </div>
+        </motion.header>
+
+        <main className="flex-1 space-y-5">
+          {PROJECTS.map((project, i) => (
+            <motion.div
+              key={project.name}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: i * 0.06, ease: "easeOut" }}
+              className="group rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/5 sm:p-8"
+            >
+              <h2 className="text-lg font-semibold tracking-tight transition-colors group-hover:text-brand">
+                {project.name}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {project.description}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href={project.demo}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-1.5 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90"
+                >
+                  Live demo
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href={project.code}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-foreground/5"
+                >
+                  <GithubIcon className="h-3.5 w-3.5" />
+                  Code
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </main>
+
+        <motion.footer
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-16 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>Built with Next.js, TypeScript, and Tailwind CSS — deployed on Vercel.</span>
           <Link
             href="mailto:pallavjaiswal007@gmail.com"
-            className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 font-medium text-foreground transition-opacity hover:opacity-80"
           >
-            <Mail className="h-4 w-4" />
-            Email
+            Let&apos;s talk <ArrowUpRight className="h-3 w-3" />
           </Link>
-          <Link
-            href="https://www.linkedin.com/in/pallavjaiswal/"
-            className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <LinkedinIcon className="h-4 w-4" />
-            LinkedIn
-          </Link>
-        </div>
-      </header>
-
-      <main className="flex-1 space-y-5">
-        {PROJECTS.map((project) => (
-          <div
-            key={project.name}
-            className="rounded-2xl border border-border bg-card p-6 sm:p-8"
-          >
-            <h2 className="text-lg font-semibold tracking-tight">{project.name}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {project.description}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href={project.demo}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-1.5 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90"
-              >
-                Live demo
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href={project.code}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-white/5"
-              >
-                <GithubIcon className="h-3.5 w-3.5" />
-                Code
-              </Link>
-            </div>
-          </div>
-        ))}
-      </main>
-
-      <footer className="mt-16 border-t border-border pt-6 text-xs text-muted-foreground">
-        Built with Next.js, TypeScript, and Tailwind CSS — deployed on Vercel.
-      </footer>
+        </motion.footer>
+      </div>
     </div>
   );
 }
