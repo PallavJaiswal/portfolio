@@ -9,7 +9,7 @@ const fontSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Pallav Jaiswal — Business Analyst / AI Automation",
+  title: "Pallav Jaiswal · Business Analyst / AI Automation",
   description:
     "5+ years as a Business Analyst in e-commerce operations, now building AI-powered analytical tools for e-commerce sellers: business reporting, sales intelligence, catalog auditing, and listing image automation.",
 };
